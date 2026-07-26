@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: theme("colors.paper");
+  color: theme("colors.ink");
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Selection */
+::selection {
+  background: theme("colors.honey");
+  color: theme("colors.forest.deep");
+}
+
+/* Refined scrollbar */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: theme("colors.paper");
+}
+::-webkit-scrollbar-thumb {
+  background: #d8cfbd;
+  border-radius: 999px;
+  border: 3px solid theme("colors.paper");
+}
+::-webkit-scrollbar-thumb:hover {
+  background: theme("colors.moss");
+}
+
+@layer components {
+  /* Editorial eyebrow label */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.28em] text-moss;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-[6px] w-[6px] rounded-full bg-honey;
+  }
+
+  /* Big display heading rhythm */
+  .display {
+    @apply font-display font-semibold tracking-tightest leading-[0.95];
+  }
+
+  /* Pill buttons */
+  .pill {
+    @apply inline-flex items-center justify-center gap-3 rounded-full font-medium transition-all duration-300 ease-out-expo;
+  }
+
+  .card-surface {
+    @apply rounded-4xl bg-cloud shadow-card ring-1 ring-black/[0.03];
+  }
+
+  /* Subtle grain overlay used on dark panels */
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 3D book perspective helpers */
+.book-scene {
+  perspective: 2200px;
+  perspective-origin: 50% 40%;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
